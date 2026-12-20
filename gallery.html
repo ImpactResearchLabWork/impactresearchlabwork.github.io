@@ -1,1 +1,52 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="IMPACT Research Lab — machine perception, algorithms and computational techniques"><title>Gallery | IMPACT Research Lab</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><div class="brand"><div class="mark" aria-hidden="true">I</div><div><strong>IMPACT Research Lab</strong><small>Intelligent Machine Perception, Algorithms and Computational Techniques</small></div></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a href="team.html">Team</a><a href="gallery.html" class="active" aria-current="page">Gallery</a><a href="contact.html">Contact</a></nav></div></header><main><div class="pagehead"><div class="wrap"><h1>Photo gallery</h1><p>Research activities, academic events and moments from our lab.</p></div></div><section><div class="wrap"><p class="intro">Illustrative photo slots — replace these placeholders with actual lab photographs.</p><div class="gallery-grid"><figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/lab.jpg" data-caption="Lab activities — placeholder"><img src="assets/lab.jpg" alt="Placeholder for lab activities" loading="lazy"></button><figcaption><strong>Lab activities</strong><small>Photo to be added</small></figcaption></figure><figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/meeting.jpg" data-caption="Research meetings — placeholder"><img src="assets/meeting.jpg" alt="Placeholder for research meetings" loading="lazy"></button><figcaption><strong>Research meetings</strong><small>Photo to be added</small></figcaption></figure><figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/workshop.jpg" data-caption="Workshops and seminars — placeholder"><img src="assets/workshop.jpg" alt="Placeholder for workshops and seminars" loading="lazy"></button><figcaption><strong>Workshops and seminars</strong><small>Photo to be added</small></figcaption></figure><figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/conference.jpg" data-caption="Conference presentations — placeholder"><img src="assets/conference.jpg" alt="Placeholder for conference presentations" loading="lazy"></button><figcaption><strong>Conference presentations</strong><small>Photo to be added</small></figcaption></figure><figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/field.jpg" data-caption="Field research — placeholder"><img src="assets/field.jpg" alt="Placeholder for field research" loading="lazy"></button><figcaption><strong>Field research</strong><small>Photo to be added</small></figcaption></figure><figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/group.jpg" data-caption="Team photographs — placeholder"><img src="assets/group.jpg" alt="Placeholder for team photographs" loading="lazy"></button><figcaption><strong>Team photographs</strong><small>Photo to be added</small></figcaption></figure></div></div></section><dialog id="viewer"><button id="close" aria-label="Close photo">×</button><img id="large" alt=""><p id="caption"></p></dialog><script>const viewer=document.getElementById('viewer');document.querySelectorAll('.photo-button').forEach(b=>b.addEventListener('click',()=>{const img=document.getElementById('large');img.src=b.dataset.photo;img.alt=b.dataset.caption;document.getElementById('caption').textContent=b.dataset.caption;viewer.showModal()}));document.getElementById('close').onclick=()=>viewer.close();viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});</script></main><footer><div class="wrap"><strong>IMPACT Research Lab</strong><br>Department of Information Technology · NIT Jalandhar<br><a href="contact.html">Connect with the lab</a></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="IMPACT Research Lab — machine perception, algorithms and computational techniques"><title>Gallery | IMPACT Research Lab</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">I</div>
+      <div>
+        <strong>IMPACT Research Lab</strong>
+        <small>Intelligent Machine Perception, Algorithms and Computational Techniques</small>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Index</a>
+      <a href="publications.html">Publications</a>
+      <a href="projects.html">Projects</a>
+      <a href="team.html">Team</a>
+      <a href="gallery.html" class="active" aria-current="page">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section><div class="wrap">
+  <div class="section-heading"><h1>Photo gallery</h1><p>Research activities, academic events and moments from our lab.</p></div>
+<p class="intro">Lab activities</p><div class="gallery-grid">
+<figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/lab.jpg" data-caption="Lab activities — placeholder"><img src="assets/lab.jpg" alt="Placeholder for lab activities" loading="lazy"></button><figcaption><strong>Lab activities</strong><small>Photo to be added</small></figcaption>
+</figure>
+<figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/meeting.jpg" data-caption="Research meetings — placeholder"><img src="assets/meeting.jpg" alt="Placeholder for research meetings" loading="lazy"></button><figcaption><strong>Research meetings</strong><small>Photo to be added</small></figcaption>
+</figure>
+<figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/workshop.jpg" data-caption="Workshops and seminars — placeholder"><img src="assets/workshop.jpg" alt="Placeholder for workshops and seminars" loading="lazy"></button><figcaption><strong>Workshops and seminars</strong><small>Photo to be added</small></figcaption>
+</figure>
+<figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/conference.jpg" data-caption="Conference presentations — placeholder"><img src="assets/conference.jpg" alt="Placeholder for conference presentations" loading="lazy"></button><figcaption><strong>Conference presentations</strong><small>Photo to be added</small></figcaption>
+</figure>
+<figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/field.jpg" data-caption="Field research — placeholder"><img src="assets/field.jpg" alt="Placeholder for field research" loading="lazy"></button><figcaption><strong>Field research</strong><small>Photo to be added</small></figcaption>
+</figure>
+<figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/group.jpg" data-caption="Team photographs — placeholder"><img src="assets/group.jpg" alt="Placeholder for team photographs" loading="lazy"></button><figcaption><strong>Team photographs</strong><small>Photo to be added</small></figcaption>
+</figure></div></div>
+</section>
+<dialog id="viewer"><button id="close" aria-label="Close photo">×</button><img id="large" alt=""><p id="caption"></p>
+</dialog><script>const viewer=document.getElementById('viewer');document.querySelectorAll('.photo-button').forEach(b=>b.addEventListener('click',()=>{const img=document.getElementById('large');img.src=b.dataset.photo;img.alt=b.dataset.caption;document.getElementById('caption').textContent=b.dataset.caption;viewer.showModal()}));document.getElementById('close').onclick=()=>viewer.close();viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});</script></main>
+<footer>
+  <div class="wrap">
+    <strong>IMPACT Research Lab</strong><br>
+    Department of Information Technology · NIT Jalandhar<br>
+    <a href="contact.html">Connect with the lab</a>
+  </div>
+</footer>
+</body>
+</html>
