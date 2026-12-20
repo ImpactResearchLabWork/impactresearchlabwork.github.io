@@ -1,60 +1,387 @@
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui,sans-serif; color: #183047; background: #f5f8fa; line-height: 1.65; }
-header { background: #fff; border-bottom: 1px solid #dce5eb; }
-.wrap { max-width: 1160px; margin: auto; padding: 0 28px; }
-.brand { display: flex; gap: 16px; align-items: center; padding: 22px 0; }
-.mark { width: 58px; height: 58px; border-radius: 14px; background: #123b53; color: #66e2c7; display: grid; place-items: center; font-size: 32px; font-weight: 800; }
-.brand strong { font-size: 24px; display: block; line-height: 1.2; }
-.brand small { color: #526a79; }
-nav { display: flex; gap: 24px; flex-wrap: wrap; padding: 12px 0; }
-nav a { color: #345365; text-decoration: none; font-weight: 600; }
-nav a.active { color: #007c72; border-bottom: 2px solid #007c72; }
-nav a:hover { color: #007c72; }
-/* Compact homepage banner */
-.hero { background: linear-gradient(115deg,#102f48,#16586a); color: white; padding: 25px 0; }
-.hero h1 { font-size: clamp(26px,3.2vw,42px); line-height: 1.15; max-width: 1100px; margin: 10px 0 12px; }
-.hero p { max-width: 1000px; color: #d9e9ed; font-size: 16px; line-height: 1.5; margin: 0; }
-.eyebrow { letter-spacing: 2px; text-transform: uppercase; font-weight: 700; font-size: 12px; color: #61dec6; }
-.btn { display: inline-block; background: #67dfc4; color: #102f48; padding: 12px 22px; border-radius: 7px; text-decoration: none; font-weight: 700; margin: 12px 10px 0 0; }
-.btn.alt { background: transparent; border: 1px solid #c8e2e8; color: white; }
-main section { padding: 42px 0; }
-h2 { font-size: 32px; line-height: 1.2; margin: 0 0 20px; }
-h3 { line-height: 1.3; margin: 8px 0; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(245px,1fr)); gap: 18px; }
-.card { background: white; border: 1px solid #dce5eb; border-radius: 12px; padding: 24px; }
-.card .num { font-size: 13px; color: #007c72; font-weight: 700; letter-spacing: 1px; }
-.card p { color: #526a79; margin-bottom: 0; }
-.intro { max-width: 800px; color: #526a79; }
-.pagehead { padding: 42px 0; background: #e4f0f1; }
-.pagehead h1 { font-size: 42px; margin: 0; }
-.entry { background: white; border-left: 4px solid #008477; padding: 20px 24px; margin: 15px 0; }
-.entry p { margin: 5px 0; color: #526a79; }
-footer { background: #102f48; color: #c7dce5; padding: 30px 0; }
-footer a { color: #8ee8d5; }
-a { color: #007c72; }
-.faculty { display: flex; align-items: center; gap: 30px; max-width: 850px; }
-.portrait { width: 145px; height: 145px; flex-shrink: 0; display: grid; place-items: center; background: #e4f0f1; color: #176a70; font-weight: 700; font-size: 36px; border-radius: 50%; }
-.profile { text-align: center; }
-.profile .portrait { margin: 0 auto 18px; }
-.members { background: #eaf2f4; }
-.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 24px; }
-.gallery-card { margin: 0; background: white; border: 1px solid #dce5eb; border-radius: 12px; overflow: hidden; }
-.photo-button { display: block; border: 0; padding: 0; width: 100%; cursor: zoom-in; background: none; }
-.photo-button img { display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; }
-.gallery-card figcaption { padding: 16px; }
-.gallery-card small { display: block; color: #526a79; }
-dialog { border: 0; border-radius: 12px; padding: 16px; max-width: min(90vw,1000px); background: white; color: #183047; }
-dialog::backdrop { background: #102f48d9; }
-dialog img { max-width: 100%; max-height: 75vh; display: block; }
-#close { display: block; margin-left: auto; font-size: 30px; border: 0; background: none; cursor: pointer; }
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: #183047;
+    background: #f5f8fa;
+    line-height: 1.65;
+}
+
+/* Header */
+
+header {
+    background: #fff;
+    border-bottom: 1px solid #dce5eb;
+}
+
+.wrap {
+    max-width: 1160px;
+    margin: auto;
+    padding: 0 28px;
+}
+
+.brand {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 22px 0;
+}
+
+.mark {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    background: #123b53;
+    color: #66e2c7;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.brand strong {
+    font-size: 24px;
+    display: block;
+    line-height: 1.2;
+}
+
+.brand small {
+    color: #526a79;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+}
+
+nav a {
+    color: #345365;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a.active {
+    color: #007c72;
+    border-bottom: 2px solid #007c72;
+}
+
+nav a:hover {
+    color: #007c72;
+}
+
+/* Research Lab Image Banner */
+
+.research-banner {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.research-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 6 / 1;
+    object-fit: fill;
+}
+
+/* Compact Hero Section */
+
+.hero {
+    background: linear-gradient(115deg, #102f48, #16586a);
+    color: white;
+    padding: 25px 0;
+}
+
+.hero h1 {
+    font-size: clamp(26px, 3.2vw, 42px);
+    line-height: 1.15;
+    max-width: 1100px;
+    margin: 10px 0 12px;
+}
+
+.hero p {
+    max-width: 1000px;
+    color: #d9e9ed;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.eyebrow {
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    color: #61dec6;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    background: #67dfc4;
+    color: #102f48;
+    padding: 12px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+    margin: 12px 10px 0 0;
+}
+
+.btn.alt {
+    background: transparent;
+    border: 1px solid #c8e2e8;
+    color: white;
+}
+
+/* Main Sections */
+
+main section {
+    padding: 42px 0;
+}
+
+h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin: 0 0 20px;
+}
+
+h3 {
+    line-height: 1.3;
+    margin: 8px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 18px;
+}
+
+/* Research Cards */
+
+.card {
+    background: white;
+    border: 1px solid #dce5eb;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.card .num {
+    font-size: 13px;
+    color: #007c72;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.card p {
+    color: #526a79;
+    margin-bottom: 0;
+}
+
+.intro {
+    max-width: 800px;
+    color: #526a79;
+}
+
+/* Internal Page Headers */
+
+.pagehead {
+    padding: 42px 0;
+    background: #e4f0f1;
+}
+
+.pagehead h1 {
+    font-size: 42px;
+    margin: 0;
+}
+
+.entry {
+    background: white;
+    border-left: 4px solid #008477;
+    padding: 20px 24px;
+    margin: 15px 0;
+}
+
+.entry p {
+    margin: 5px 0;
+    color: #526a79;
+}
+
+/* Footer */
+
+footer {
+    background: #102f48;
+    color: #c7dce5;
+    padding: 30px 0;
+}
+
+footer a {
+    color: #8ee8d5;
+}
+
+a {
+    color: #007c72;
+}
+
+/* Faculty and Research Members */
+
+.faculty {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    max-width: 850px;
+}
+
+.portrait {
+    width: 145px;
+    height: 145px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #e4f0f1;
+    color: #176a70;
+    font-weight: 700;
+    font-size: 36px;
+    border-radius: 50%;
+}
+
+.profile {
+    text-align: center;
+}
+
+.profile .portrait {
+    margin: 0 auto 18px;
+}
+
+.members {
+    background: #eaf2f4;
+}
+
+/* Gallery */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.gallery-card {
+    margin: 0;
+    background: white;
+    border: 1px solid #dce5eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.photo-button {
+    display: block;
+    border: 0;
+    padding: 0;
+    width: 100%;
+    cursor: zoom-in;
+    background: none;
+}
+
+.photo-button img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.gallery-card figcaption {
+    padding: 16px;
+}
+
+.gallery-card small {
+    display: block;
+    color: #526a79;
+}
+
+/* Gallery Image Dialog */
+
+dialog {
+    border: 0;
+    border-radius: 12px;
+    padding: 16px;
+    max-width: min(90vw, 1000px);
+    background: white;
+    color: #183047;
+}
+
+dialog::backdrop {
+    background: #102f48d9;
+}
+
+dialog img {
+    max-width: 100%;
+    max-height: 75vh;
+    display: block;
+}
+
+#close {
+    display: block;
+    margin-left: auto;
+    font-size: 30px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+/* Mobile Responsive Design */
+
 @media (max-width: 600px) {
-  .wrap { padding: 0 18px; }
-  nav { gap: 14px; }
-  .hero { padding: 22px 0; }
-  .hero h1 { font-size: 28px; }
-  .hero p { font-size: 14px; }
-  .brand small { font-size: 11px; }
-  .brand strong { font-size: 20px; }
-  .faculty { flex-direction: column; align-items: flex-start; }
-  .gallery-grid { grid-template-columns: 1fr; }
+
+    .wrap {
+        padding: 0 18px;
+    }
+
+    nav {
+        gap: 14px;
+    }
+
+    .research-banner img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 1;
+        object-fit: contain;
+    }
+
+    .hero {
+        padding: 22px 0;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .brand small {
+        font-size: 11px;
+    }
+
+    .brand strong {
+        font-size: 20px;
+    }
+
+    .faculty {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
 }
