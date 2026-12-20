@@ -11,7 +11,6 @@ body {
 }
 
 /* Header */
-
 header {
     background: #fff;
     border-bottom: 1px solid #dce5eb;
@@ -33,6 +32,7 @@ header {
 .mark {
     width: 58px;
     height: 58px;
+    flex-shrink: 0;
     border-radius: 14px;
     background: #123b53;
     color: #66e2c7;
@@ -53,7 +53,6 @@ header {
 }
 
 /* Navigation */
-
 nav {
     display: flex;
     gap: 24px;
@@ -65,19 +64,21 @@ nav a {
     color: #345365;
     text-decoration: none;
     font-weight: 600;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease;
 }
 
 nav a.active {
     color: #007c72;
-    border-bottom: 2px solid #007c72;
+    border-bottom-color: #007c72;
 }
 
 nav a:hover {
     color: #007c72;
 }
 
-/* Research Lab Image Banner */
-
+/* Research Lab Banner */
 .research-banner {
     width: 100%;
     margin: 0;
@@ -90,11 +91,10 @@ nav a:hover {
     width: 100%;
     height: auto;
     aspect-ratio: 8 / 1;
-    object-fit: fill;
+    object-fit: cover;
 }
 
-/* Compact Hero Section */
-
+/* Hero */
 .hero {
     background: linear-gradient(115deg, #102f48, #16586a);
     color: white;
@@ -125,7 +125,6 @@ nav a:hover {
 }
 
 /* Buttons */
-
 .btn {
     display: inline-block;
     background: #67dfc4;
@@ -143,57 +142,145 @@ nav a:hover {
     color: white;
 }
 
-/* Main Sections */
-
+/* Main sections */
 main section {
-    padding: 42px 0;
+    padding: 32px 0;
 }
 
 h2 {
-    font-size: 32px;
-    line-height: 1.2;
-    margin: 0 0 20px;
+    font-size: 30px;
+    line-height: 1.25;
+    margin: 0 0 22px;
+    color: #183047;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 3px;
+    margin-top: 10px;
+    background: #007c72;
+    border-radius: 2px;
 }
 
 h3 {
-    line-height: 1.3;
+    font-size: 19px;
+    line-height: 1.35;
     margin: 8px 0;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-    gap: 18px;
+/* Lab introduction */
+main section:not(.hero) > .wrap > p {
+    max-width: 100%;
+    color: #526a79;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+    margin: 0 0 16px;
 }
 
-/* Research Cards */
+main section:not(.hero) > .wrap > p:last-child {
+    margin-bottom: 0;
+}
 
+main section > .wrap > p strong {
+    color: #183047;
+}
+
+.intro {
+    max-width: 100%;
+    color: #526a79;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* Grid: retain flexible columns for other pages */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Homepage research grid: three columns */
+.research-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Research cards */
 .card {
     background: white;
     border: 1px solid #dce5eb;
     border-radius: 12px;
     padding: 24px;
+    height: 100%;
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                transform 0.25s ease;
+}
+
+.card:hover {
+    border-color: #79bcb5;
+    box-shadow: 0 5px 18px rgba(16, 47, 72, 0.08);
+    transform: translateY(-3px);
 }
 
 .card .num {
+    display: inline-block;
     font-size: 13px;
     color: #007c72;
     font-weight: 700;
     letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.card h3 {
+    color: #183047;
+    margin: 0 0 12px;
 }
 
 .card p {
     color: #526a79;
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: left;
+    margin: 0;
+}
+
+/* Mission */
+.mission-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mission-list li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 12px;
+    color: #526a79;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.mission-list li::before {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #007c72;
+}
+
+.mission-list li:last-child {
     margin-bottom: 0;
 }
 
-.intro {
-    max-width: 800px;
-    color: #526a79;
-}
-
-/* Internal Page Headers */
-
+/* Internal page headers */
 .pagehead {
     padding: 42px 0;
     background: #e4f0f1;
@@ -209,6 +296,7 @@ h3 {
     border-left: 4px solid #008477;
     padding: 20px 24px;
     margin: 15px 0;
+    border-radius: 0 6px 6px 0;
 }
 
 .entry p {
@@ -217,23 +305,33 @@ h3 {
 }
 
 /* Footer */
-
 footer {
     background: #102f48;
     color: #c7dce5;
     padding: 30px 0;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+footer strong {
+    color: white;
+    font-size: 18px;
 }
 
 footer a {
     color: #8ee8d5;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
 }
 
 a {
     color: #007c72;
 }
 
-/* Faculty and Research Members */
-
+/* Faculty and research members */
 .faculty {
     display: flex;
     align-items: center;
@@ -252,6 +350,14 @@ a {
     font-weight: 700;
     font-size: 36px;
     border-radius: 50%;
+    overflow: hidden;
+}
+
+.portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .profile {
@@ -262,15 +368,18 @@ a {
     margin: 0 auto 18px;
 }
 
+.profile p {
+    text-align: center;
+}
+
 .members {
     background: #eaf2f4;
 }
 
 /* Gallery */
-
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 24px;
 }
 
@@ -296,6 +405,11 @@ a {
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.photo-button:hover img {
+    transform: scale(1.025);
 }
 
 .gallery-card figcaption {
@@ -307,8 +421,7 @@ a {
     color: #526a79;
 }
 
-/* Gallery Image Dialog */
-
+/* Gallery image dialog */
 dialog {
     border: 0;
     border-radius: 12px;
@@ -337,16 +450,57 @@ dialog img {
     cursor: pointer;
 }
 
-/* Mobile Responsive Design */
+/* Tablet layout */
+@media (max-width: 900px) {
+    .research-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
 
+    h2 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
+
+/* Mobile layout */
 @media (max-width: 600px) {
-
     .wrap {
         padding: 0 18px;
     }
 
+    .brand {
+        gap: 12px;
+        padding: 18px 0;
+    }
+
+    .mark {
+        width: 46px;
+        height: 46px;
+        font-size: 26px;
+        border-radius: 10px;
+    }
+
+    .brand strong {
+        font-size: 20px;
+    }
+
+    .brand small {
+        display: block;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
     nav {
         gap: 14px;
+        padding: 10px 0;
+    }
+
+    nav a {
+        font-size: 14px;
     }
 
     .research-banner img {
@@ -368,20 +522,74 @@ dialog img {
         font-size: 14px;
     }
 
-    .brand small {
-        font-size: 11px;
+    main section {
+        padding: 25px 0;
     }
 
-    .brand strong {
-        font-size: 20px;
+    h2 {
+        font-size: 25px;
+        margin-bottom: 18px;
+    }
+
+    main section:not(.hero) > .wrap > p,
+    .intro {
+        font-size: 15px;
+        line-height: 1.75;
+        text-align: left;
+    }
+
+    .research-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .mission-list li {
+        font-size: 15px;
+    }
+
+    .pagehead {
+        padding: 28px 0;
+    }
+
+    .pagehead h1 {
+        font-size: 30px;
     }
 
     .faculty {
         flex-direction: column;
         align-items: flex-start;
+        gap: 20px;
     }
 
     .gallery-grid {
         grid-template-columns: 1fr;
     }
+
+    footer {
+        padding: 24px 0;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .photo-button img,
+    nav a {
+        transition: none;
+    }
+
+    .card:hover,
+    .photo-button:hover img {
+        transform: none;
+    }
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #007c72;
+    outline-offset: 4px;
 }

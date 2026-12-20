@@ -1,6 +1,53 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="IMPACT Research Lab — machine perception, algorithms and computational techniques"><title>Projects | IMPACT Research Lab</title><link rel="stylesheet" href="style.css">
+
+<style>
+  .project-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin: 0;
+  }
+  .project-details .card {
+    min-width: 0;
+    padding: 24px;
+    text-align: left;
+  }
+  .project-details h3 {
+    font-size: 21px;
+    line-height: 1.4;
+    margin: 0 0 12px;
+    color: #183047;
+  }
+  .project-details .project-meta {
+    font-size: 14px;
+    color: #007c72;
+    line-height: 1.6;
+    margin: 0 0 14px;
+    text-align: left;
+  }
+  .project-details p {
+    line-height: 1.75;
+    text-align: justify;
+    text-align-last: left;
+    margin: 0 0 12px;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .project-details p:last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 700px) {
+    .project-details {
+      grid-template-columns: 1fr;
+    }
+    .project-details p {
+      text-align: left;
+      hyphens: manual;
+    }
+  }
+</style>
 </head>
 <body>
 <header>
@@ -24,16 +71,49 @@
 </header>
 <main>
 <section><div class="wrap">
-  <div class="section-heading"><h1>Research projects</h1><p>Selected research directions and ongoing investigations.</p></div>
-<h2>Research portfolio</h2><div class="grid">
-<article class="card"><span class="num">01</span><h3>Hyperspectral image analysis</h3><p>Spectral–spatial learning and efficient neural architectures for remote sensing.</p>
-</article>
-<article class="card"><span class="num">02</span><h3>AI for precision agriculture</h3><p>Plant disease recognition and practical mobile deployment.</p>
-</article>
-<article class="card"><span class="num">03</span><h3>Energy forecasting</h3><p>Probabilistic temporal models for power demand prediction.</p>
-</article>
-<article class="card"><span class="num">04</span><h3>Intelligent transportation</h3><p>Heterogeneity-aware graph learning for traffic forecasting.</p>
-</article></div></div>
+  <div class="section-heading"><h1>Research projects</h1><p>Sanctioned research projects.</p></div>
+<div class="project-details">
+  <article class="card">
+    <h3>Traffic Flow Forecasting in Indian Road Scenarios</h3>
+    <p class="project-meta"><strong>Status:</strong> Sanctioned<br>
+      <strong>Sanctioned under:</strong> Seed Fund, NIT Jalandhar
+    </p>
+    <p>
+      This research focuses on developing intelligent traffic forecasting
+      models for heterogeneous Indian road networks, characterized by
+      mixed vehicle types, non-lane-based traffic, and varying road and
+      environmental conditions. The project explores adaptive
+      spatio-temporal graph learning, attention-based architectures, and
+      multi-horizon forecasting to capture complex spatial and temporal
+      dependencies in traffic data.
+    </p>
+    <p><strong>Research objectives:</strong> Accurate and reliable traffic
+      flow prediction, heterogeneity-aware modeling, explainability,
+      uncertainty quantification, and robust intelligent transportation
+      systems.</p>
+  </article>
+
+  <article class="card">
+    <h3>Deep Learning based Image Plant Phenotyping for Agricultural Crops</h3>
+    <p class="project-meta"><strong>Status:</strong> Sanctioned<br>
+      <strong>Sanctioned under:</strong> AgriHub: Innovation Hub for Agriculture
+      (AI/ML &amp; Deep Learning Center of Excellence)
+    </p>
+    <p>
+      This project focuses on developing deep learning-based image analysis
+      techniques for automated plant phenotyping of agricultural crops.
+      It explores image-based characterization of plant traits, crop health,
+      growth patterns, and disease-related visual symptoms using computer
+      vision and intelligent learning algorithms.
+    </p>
+    <p><strong>Research objectives:</strong> Automated extraction and
+      analysis of plant phenotypic traits, crop health assessment,
+      robust image-based agricultural monitoring, and decision support
+      for precision agriculture.</p>
+  </article>
+</div>
+
+</div>
 </section>
 </main>
 <footer>

@@ -2,10 +2,118 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="IMPACT Research Lab — machine perception, algorithms and computational techniques">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IMPACT Research Lab — Intelligent Machine Perception, Algorithms and Computational Techniques, NIT Jalandhar">
   <title>Home | IMPACT Research Lab</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Homepage-specific alignment; other website pages are unaffected. */
+    .home-aligned {
+      text-align: left;
+    }
+
+    .home-aligned section {
+      padding: 30px 0;
+    }
+
+    .home-aligned .wrap > h2 {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .home-aligned section .wrap > p {
+      width: 100%;
+      max-width: none;
+      margin: 0 0 15px;
+      font-size: 16px;
+      line-height: 1.8;
+      text-align: justify;
+      text-align-last: left;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+
+    .home-aligned section .wrap > p:last-child {
+      margin-bottom: 0;
+    }
+
+    .home-aligned .research-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .home-aligned .research-grid .card {
+      min-width: 0;
+      height: 100%;
+      padding: 22px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .home-aligned .research-grid .card h3 {
+      min-height: 2.7em;
+      margin: 0 0 12px;
+      line-height: 1.35;
+      text-align: left;
+      overflow-wrap: break-word;
+    }
+
+    .home-aligned .research-grid .card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.75;
+      text-align: justify;
+      text-align-last: left;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+
+    .home-aligned .mission-list {
+      margin: 0;
+      text-align: left;
+    }
+
+    .home-aligned .mission-list li {
+      margin-bottom: 10px;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 900px) {
+      .home-aligned .research-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .home-aligned section {
+        padding: 24px 0;
+      }
+
+      .home-aligned .research-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .home-aligned section .wrap > p,
+      .home-aligned .research-grid .card p {
+        text-align: left;
+        font-size: 15px;
+        line-height: 1.7;
+        hyphens: manual;
+      }
+
+      .home-aligned .research-grid .card {
+        padding: 20px;
+      }
+
+      .home-aligned .research-grid .card h3 {
+        min-height: 0;
+      }
+    }
+  </style>
 </head>
 <body>
 <header>
@@ -27,32 +135,82 @@
     </nav>
   </div>
 </header>
-<main>
-  <section><div class="wrap">
-    <h2>Research focus</h2>
-    <div class="grid">
-<article class="card"><span class="num">01</span><h3>Machine Learning</h3><p>Supervised, unsupervised, semi-supervised, self-supervised and multi-label learning.</p>
-</article>
-<article class="card"><span class="num">02</span><h3>Deep Learning</h3><p>CNNs, Transformers, Mamba state-space models, graph neural networks and hybrid architectures.</p>
-</article>
-<article class="card"><span class="num">03</span><h3>Optimization &amp; Algorithms</h3><p>Mathematical and stochastic optimization, feature selection, efficient training and architecture design.</p>
-</article>
-<article class="card"><span class="num">04</span><h3>Machine Perception</h3><p>Computer vision, hyperspectral imaging, remote sensing, image classification and multimodal learning.</p>
-</article>
-<article class="card"><span class="num">05</span><h3>Time-Series Intelligence</h3><p>Temporal and spatio-temporal modeling, traffic flow and energy demand forecasting.</p>
-</article>
-<article class="card"><span class="num">06</span><h3>Reliable &amp; Efficient AI</h3><p>Explainable learning, uncertainty quantification, robustness, lightweight models and edge deployment.</p>
-</article></div>
-  </div></section>
-  <section><div class="wrap">
-    <h2>Our vision</h2>
-    <p class="intro">To advance the foundations of artificial intelligence and develop reliable, efficient computational solutions to complex scientific and societal challenges.</p>
-  </div></section>
+
+<main class="home-aligned">
+  <!-- About the Lab -->
+  <section>
+    <div class="wrap">
+      <h2>About IMPACT Research Lab</h2>
+      <p class="intro">The <strong>Intelligent Machine Perception, Algorithms and Computational Techniques (IMPACT) Research Lab</strong>, Department of Information Technology, Dr. B. R. Ambedkar National Institute of Technology Jalandhar, is dedicated to advancing fundamental and applied research in artificial intelligence, machine learning, deep learning, machine perception, and intelligent computational systems.</p>
+      <p>The lab focuses on developing novel learning algorithms and computational architectures to address complex real-world challenges across intelligent transportation, precision agriculture, healthcare, bioinformatics, and automated visual surveillance. Its research encompasses multi-label learning, graph neural networks, randomized neural networks, attention-based architectures, generative models, time-series forecasting, edge intelligence, and big data analytics.</p>
+      <p>A central objective of the lab is to design accurate, robust, scalable, and computationally efficient AI methodologies that bridge the gap between theoretical advancements and practical applications. The research emphasizes interdisciplinary collaboration, algorithmic innovation, and data-driven decision-making to address emerging scientific, technological, and societal challenges.</p>
+      <p>Our research contributions span reputed international journals and conferences published by IEEE, Elsevier, and Springer Nature. The lab aims to foster a vibrant research ecosystem by encouraging innovation, collaborative research, and the development of next-generation intelligent systems.</p>
+    </div>
+  </section>
+
+  <!-- Research Focus -->
+  <section>
+    <div class="wrap">
+      <h2>Research Focus</h2>
+      <div class="grid research-grid">
+        <article class="card">
+          <h3>Machine Learning and Deep Learning</h3>
+          <p>Supervised, unsupervised, semi-supervised, self-supervised, multi-label and zero-shot learning, randomized neural networks, broad learning systems, graph neural networks, Transformers, generative models, attention mechanisms, and Mamba state-space models.</p>
+        </article>
+        <article class="card">
+          <h3>Machine Perception, Optimization and Algorithms</h3>
+          <p>Intelligent machine perception, multimodal learning, mathematical and stochastic optimization, feature selection, kernel-based learning, explainable AI, computational efficiency, and innovative neural architecture design.</p>
+        </article>
+        <article class="card">
+          <h3>Computer Vision</h3>
+          <p>Image classification, object detection, image segmentation, video anomaly detection, visual representation learning, image enhancement, generative adversarial networks, and intelligent visual recognition systems.</p>
+        </article>
+        <article class="card">
+          <h3>Hyperspectral Imaging</h3>
+          <p>Hyperspectral image classification, spectral-spatial feature extraction, spectral band selection, dimensionality reduction, remote sensing, hyperspectral data analysis, and efficient deep learning architectures for Earth observation.</p>
+        </article>
+        <article class="card">
+          <h3>Time-Series Intelligence</h3>
+          <p>Temporal and spatio-temporal learning, sequential data modeling, attention-based forecasting, traffic flow forecasting, energy demand forecasting, probabilistic modeling, uncertainty quantification, and predictive analytics.</p>
+        </article>
+        <article class="card">
+          <h3>Precision Agriculture</h3>
+          <p>AI-enabled smart agriculture, crop disease detection and classification, plant health monitoring, soil and vegetation analysis, agricultural remote sensing, edge intelligence, and intelligent decision-support systems for sustainable agriculture.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision -->
+  <section>
+    <div class="wrap">
+      <h2>Our Vision</h2>
+      <p class="intro">To emerge as a leading research laboratory in artificial intelligence and intelligent computational systems through algorithmic innovation, interdisciplinary research, and technological advancements, while developing reliable, efficient, and scalable computational solutions to complex scientific and societal challenges.</p>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section>
+    <div class="wrap">
+      <h2>Our Mission</h2>
+      <ul class="mission-list">
+        <li>Develop novel, robust, and computationally efficient machine learning and deep learning algorithms.</li>
+        <li>Advance intelligent machine perception, optimization techniques, and data-driven decision-making through fundamental and applied research.</li>
+        <li>Develop intelligent forecasting systems for complex temporal and spatio-temporal applications.</li>
+        <li>Promote interdisciplinary research across precision agriculture, transportation, healthcare, bioinformatics, and computer vision.</li>
+        <li>Bridge the gap between theoretical research and practical technological applications.</li>
+        <li>Foster academic and industrial research collaborations at national and international levels.</li>
+        <li>Nurture researchers capable of delivering innovative and socially relevant technological solutions.</li>
+      </ul>
+    </div>
+  </section>
 </main>
+
 <footer>
   <div class="wrap">
     <strong>IMPACT Research Lab</strong><br>
-    Department of Information Technology · NIT Jalandhar<br>
+    Department of Information Technology<br>
+    Dr. B. R. Ambedkar National Institute of Technology Jalandhar<br>
     <a href="contact.html">Connect with the lab</a>
   </div>
 </footer>
