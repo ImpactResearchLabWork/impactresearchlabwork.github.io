@@ -19,6 +19,12 @@
     object-fit: cover;
     flex-shrink: 0;
   }
+  .team-person img.portrait {
+    display: block;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 35%;
+  }
   .team-person h3 { margin: 4px 0 8px; }
   .team-person p { margin: 3px 0; }
   .team-person .member-details { min-width: 0; overflow-wrap: anywhere; }
@@ -76,7 +82,7 @@
   <div class="section-heading"><h1>Our team</h1><p>Faculty, research scholars and student researchers.</p></div>
 <h2>Faculty</h2>
 <div class="member-list faculty-list">
-<article class="card faculty team-person"><div class="portrait" aria-label="Faculty photo placeholder">VC</div><div><span class="num">FACULTY</span><h3>Dr. Vikas Chauhan</h3><p>Department of Information Technology, NIT Jalandhar</p><p>Machine learning, deep learning, computer vision and time-series modeling.</p></div>
+<article class="card faculty team-person"><img class="portrait" src="images/vikas.webp" alt="Dr. Vikas Chauhan"><div><span class="num">FACULTY</span><h3>Dr. Vikas Chauhan</h3><p>Department of Information Technology, NIT Jalandhar</p><p>Machine learning, deep learning, computer vision and time-series modeling.</p></div>
 </article>
 </div></div>
 </section>
@@ -87,7 +93,7 @@
     <div class="member-list">
       <article class="card faculty team-person">
         <!-- Replace the portrait div with an img class="portrait" when a photo is available. -->
-        <div class="portrait" aria-label="Student photo placeholder">PhD</div>
+        <img class="portrait" src="images/vikas.webp" alt="Temporary PhD student photo">
         <div class="member-details">
           <span class="num">PhD scholar</span>
           <h3>Name to be added</h3>
@@ -126,7 +132,7 @@
     <div class="member-list">
       <article class="card faculty team-person">
         <!-- Replace the portrait div with an img class="portrait" when a photo is available. -->
-        <div class="portrait" aria-label="Student photo placeholder">PG</div>
+        <img class="portrait" src="images/vikas.webp" alt="Temporary Master’s student photo">
         <div class="member-details">
           <span class="num">Master’s student</span>
           <h3>Name to be added</h3>
