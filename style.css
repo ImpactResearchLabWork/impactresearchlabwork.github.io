@@ -89,7 +89,7 @@ nav a:hover {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 6 / 1;
+    aspect-ratio: 8 / 1;
     object-fit: fill;
 }
 
