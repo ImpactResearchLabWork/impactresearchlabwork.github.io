@@ -30,7 +30,18 @@
     grid-auto-rows: 1fr;
     gap: 16px;
   }
-  .faculty-list > .team-person { grid-column: 1 / -1; }
+  .member-list.faculty-list {
+    width: 100%;
+    max-width: none;
+  }
+  .faculty-list > .card.faculty.team-person {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin-inline: 0;
+    justify-self: stretch;
+  }
   @media (max-width: 760px) {
     .member-list { grid-template-columns: minmax(0, 1fr); }
   }
