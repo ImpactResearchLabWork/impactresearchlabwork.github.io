@@ -1,52 +1,585 @@
+
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="IMPACT Research Lab — machine perception, algorithms and computational techniques"><title>Gallery | IMPACT Research Lab</title><link rel="stylesheet" href="style.css">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="IMPACT Research Lab Photo Gallery">
+<title>Gallery | IMPACT Research Lab</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.gallery-card {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.photo-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.photo-button img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.photo-button:hover img {
+    transform: scale(1.04);
+}
+
+.gallery-card figcaption {
+    padding: 14px;
+}
+
+.gallery-card figcaption strong,
+.gallery-card figcaption small {
+    display: block;
+}
+
+.gallery-card figcaption small {
+    margin-top: 5px;
+    color: #64748b;
+}
+
+/* Photo viewer */
+
+#viewer {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: min(950px, 94vw);
+    max-height: 94vh;
+    margin: auto;
+    padding: 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1e293b;
+    overflow: auto;
+}
+
+#viewer::backdrop {
+    background: rgba(0, 0, 0, 0.88);
+}
+
+.viewer-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111111;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#viewer #large {
+    display: block;
+    width: 100%;
+    height: min(60vh, 600px);
+    object-fit: contain;
+}
+
+#viewer .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    font-size: 26px;
+    padding: 14px;
+    cursor: pointer;
+}
+
+#viewer .arrow:hover {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+#prev {
+    left: 10px;
+}
+
+#next {
+    right: 10px;
+}
+
+#viewer #close {
+    position: static;
+    display: block;
+    margin-left: auto;
+    margin-bottom: 10px;
+    font-size: 28px;
+    background: transparent;
+    color: #1e293b;
+    border: none;
+    cursor: pointer;
+}
+
+.photo-details {
+    text-align: center;
+    padding: 15px 10px 5px;
+}
+
+#photo-title {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+#caption {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+#counter {
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #viewer {
+        padding: 12px;
+    }
+
+    #viewer #large {
+        height: 45vh;
+    }
+}
+</style>
 </head>
+
 <body>
+
 <header>
-  <div class="wrap">
-    <div class="brand">
-      <div class="mark" aria-hidden="true">I</div>
-      <div>
-        <strong>IMPACT Research Lab</strong>
-        <small>Intelligent Machine Perception, Algorithms and Computational Techniques</small>
-      </div>
+    <div class="wrap">
+        <div class="brand">
+            <div class="mark" aria-hidden="true">I</div>
+            <div>
+                <strong>IMPACT Research Lab</strong>
+                <small>
+                    Intelligent Machine Perception, Algorithms
+                    and Computational Techniques
+                </small>
+            </div>
+        </div>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="publications.html">Publications</a>
+            <a href="team.html">Team</a>
+            <a href="gallery.html" class="active" aria-current="page">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
     </div>
-    <nav aria-label="Main navigation">
-      <a href="index.html">Index</a>
-      <a href="publications.html">Publications</a>
-      <a href="projects.html">Projects</a>
-      <a href="team.html">Team</a>
-      <a href="gallery.html" class="active" aria-current="page">Gallery</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </div>
 </header>
+
 <main>
-<section><div class="wrap">
-  <div class="section-heading"><h1>Photo gallery</h1><p>Research activities, academic events and moments from our lab.</p></div>
-<p class="intro">Lab activities</p><div class="gallery-grid">
-<figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/lab.jpg" data-caption="Lab activities — placeholder"><img src="assets/lab.jpg" alt="Placeholder for lab activities" loading="lazy"></button><figcaption><strong>Lab activities</strong><small>Photo to be added</small></figcaption>
-</figure>
-<figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/meeting.jpg" data-caption="Research meetings — placeholder"><img src="assets/meeting.jpg" alt="Placeholder for research meetings" loading="lazy"></button><figcaption><strong>Research meetings</strong><small>Photo to be added</small></figcaption>
-</figure>
-<figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/workshop.jpg" data-caption="Workshops and seminars — placeholder"><img src="assets/workshop.jpg" alt="Placeholder for workshops and seminars" loading="lazy"></button><figcaption><strong>Workshops and seminars</strong><small>Photo to be added</small></figcaption>
-</figure>
-<figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/conference.jpg" data-caption="Conference presentations — placeholder"><img src="assets/conference.jpg" alt="Placeholder for conference presentations" loading="lazy"></button><figcaption><strong>Conference presentations</strong><small>Photo to be added</small></figcaption>
-</figure>
-<figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/field.jpg" data-caption="Field research — placeholder"><img src="assets/field.jpg" alt="Placeholder for field research" loading="lazy"></button><figcaption><strong>Field research</strong><small>Photo to be added</small></figcaption>
-</figure>
-<figure class="gallery-card"><button type="button" class="photo-button" data-photo="assets/group.jpg" data-caption="Team photographs — placeholder"><img src="assets/group.jpg" alt="Placeholder for team photographs" loading="lazy"></button><figcaption><strong>Team photographs</strong><small>Photo to be added</small></figcaption>
-</figure></div></div>
+
+<section>
+<div class="wrap">
+
+    <div class="section-heading">
+        <h1>Photo gallery</h1>
+        <p>Research activities, academic events and moments from our lab.</p>
+    </div>
+
+    <p class="intro">Lab activities</p>
+
+    <div class="gallery-grid">
+
+        <!-- Card 1 -->
+
+        <figure class="gallery-card">
+            <button type="button"
+                    class="photo-button"
+                    data-gallery="lab">
+
+                <img src="assets/gallery/lab1.jpg"
+                     alt="Lab activities"
+                     loading="lazy">
+            </button>
+
+            <figcaption>
+                <strong>Lab Activities</strong>
+                <small>4 photos</small>
+            </figcaption>
+        </figure>
+
+        <!-- Card 2 -->
+
+        <figure class="gallery-card">
+            <button type="button"
+                    class="photo-button"
+                    data-gallery="meeting">
+
+                <img src="assets/gallery/meeting1.jpg"
+                     alt="Research meetings"
+                     loading="lazy">
+            </button>
+
+            <figcaption>
+                <strong>Research Meetings</strong>
+                <small>4 photos</small>
+            </figcaption>
+        </figure>
+
+        <!-- Card 3 -->
+
+        <figure class="gallery-card">
+            <button type="button"
+                    class="photo-button"
+                    data-gallery="workshop">
+
+                <img src="assets/gallery/workshop1.jpg"
+                     alt="Workshops and seminars"
+                     loading="lazy">
+            </button>
+
+            <figcaption>
+                <strong>Workshops and Seminars</strong>
+                <small>4 photos</small>
+            </figcaption>
+        </figure>
+
+        <!-- Card 4 -->
+
+        <figure class="gallery-card">
+            <button type="button"
+                    class="photo-button"
+                    data-gallery="conference">
+
+                <img src="assets/gallery/conference1.jpg"
+                     alt="Conference presentations"
+                     loading="lazy">
+            </button>
+
+            <figcaption>
+                <strong>Conference Presentations</strong>
+                <small>4 photos</small>
+            </figcaption>
+        </figure>
+
+    </div>
+</div>
 </section>
-<dialog id="viewer"><button id="close" aria-label="Close photo">×</button><img id="large" alt=""><p id="caption"></p>
-</dialog><script>const viewer=document.getElementById('viewer');document.querySelectorAll('.photo-button').forEach(b=>b.addEventListener('click',()=>{const img=document.getElementById('large');img.src=b.dataset.photo;img.alt=b.dataset.caption;document.getElementById('caption').textContent=b.dataset.caption;viewer.showModal()}));document.getElementById('close').onclick=()=>viewer.close();viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});</script></main>
+
+<!-- Photo viewer -->
+
+<dialog id="viewer" aria-label="Photo gallery viewer">
+
+    <button id="close" aria-label="Close photo gallery">×</button>
+
+    <div class="viewer-image">
+
+        <img id="large" alt="">
+
+        <button id="prev"
+                class="arrow"
+                aria-label="Previous photo">
+            ❮
+        </button>
+
+        <button id="next"
+                class="arrow"
+                aria-label="Next photo">
+            ❯
+        </button>
+
+    </div>
+
+    <div class="photo-details" aria-live="polite">
+        <h2 id="photo-title"></h2>
+        <p id="caption"></p>
+        <span id="counter"></span>
+    </div>
+
+</dialog>
+
+<script>
+
+// Photos and their individual descriptions
+
+const galleries = {
+
+    lab: [
+        {
+            src: "assets/gallery/lab1.jpg",
+            title: "Research Lab Activities",
+            description: "Research activities at IMPACT Research Lab, NIT Jalandhar."
+        },
+        {
+            src: "assets/gallery/lab2.jpg",
+            title: "Experimental Work",
+            description: "Experimental work in machine learning and computer vision."
+        },
+        {
+            src: "assets/gallery/lab3.jpg",
+            title: "Student Interaction",
+            description: "Interaction with research scholars and students."
+        },
+        {
+            src: "assets/gallery/lab4.jpg",
+            title: "Research Collaboration",
+            description: "Collaborative research activities among lab members."
+        }
+    ],
+
+    meeting: [
+        {
+            src: "assets/gallery/meeting1.jpg",
+            title: "Research Group Meeting",
+            description: "Discussion on ongoing research projects."
+        },
+        {
+            src: "assets/gallery/meeting2.jpg",
+            title: "Research Progress",
+            description: "Presentation of research progress by PhD scholars."
+        },
+        {
+            src: "assets/gallery/meeting3.jpg",
+            title: "Technical Discussion",
+            description: "Discussion on algorithms, methodologies and experimental results."
+        },
+        {
+            src: "assets/gallery/meeting4.jpg",
+            title: "Project Planning",
+            description: "Planning future research directions and collaborative projects."
+        }
+    ],
+
+    workshop: [
+        {
+            src: "assets/gallery/workshop1.jpg",
+            title: "Workshop",
+            description: "Academic workshop organized for students and researchers."
+        },
+        {
+            src: "assets/gallery/workshop2.jpg",
+            title: "Expert Lecture",
+            description: "Technical lecture delivered by an invited expert."
+        },
+        {
+            src: "assets/gallery/workshop3.jpg",
+            title: "Hands-on Session",
+            description: "Practical training session for workshop participants."
+        },
+        {
+            src: "assets/gallery/workshop4.jpg",
+            title: "Group Photograph",
+            description: "Group photograph of workshop participants and organizers."
+        }
+    ],
+
+    conference: [
+        {
+            src: "assets/gallery/conference1.jpg",
+            title: "Conference Participation",
+            description: "Participation of IMPACT Research Lab members in an academic conference."
+        },
+        {
+            src: "assets/gallery/conference2.jpg",
+            title: "Paper Presentation",
+            description: "Presentation of research findings at a conference."
+        },
+        {
+            src: "assets/gallery/conference3.jpg",
+            title: "Poster Presentation",
+            description: "Research poster presentation and technical discussion."
+        },
+        {
+            src: "assets/gallery/conference4.jpg",
+            title: "Academic Interaction",
+            description: "Interaction with researchers and academic experts."
+        }
+    ]
+
+};
+
+const viewer = document.getElementById("viewer");
+
+let currentGallery = [];
+let currentIndex = 0;
+
+// Display current photo
+
+function showPhoto() {
+
+    if (!currentGallery.length) return;
+
+    const photo = currentGallery[currentIndex];
+
+    document.getElementById("large").src = photo.src;
+
+    document.getElementById("large").alt = photo.title;
+
+    document.getElementById("photo-title").textContent =
+        photo.title;
+
+    document.getElementById("caption").textContent =
+        photo.description;
+
+    document.getElementById("counter").textContent =
+        `${currentIndex + 1} / ${currentGallery.length}`;
+
+    document.getElementById("prev").hidden =
+        currentGallery.length <= 1;
+
+    document.getElementById("next").hidden =
+        currentGallery.length <= 1;
+
+}
+
+// Open selected gallery
+
+document.querySelectorAll(".photo-button").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        currentGallery = galleries[button.dataset.gallery];
+
+        if (!currentGallery || !currentGallery.length) return;
+
+        currentIndex = 0;
+
+        showPhoto();
+
+        viewer.showModal();
+
+    });
+
+});
+
+// Previous photo
+
+function previousPhoto() {
+
+    if (!currentGallery.length) return;
+
+    currentIndex =
+        (currentIndex - 1 + currentGallery.length)
+        % currentGallery.length;
+
+    showPhoto();
+
+}
+
+// Next photo
+
+function nextPhoto() {
+
+    if (!currentGallery.length) return;
+
+    currentIndex =
+        (currentIndex + 1) % currentGallery.length;
+
+    showPhoto();
+
+}
+
+document.getElementById("prev")
+    .addEventListener("click", previousPhoto);
+
+document.getElementById("next")
+    .addEventListener("click", nextPhoto);
+
+// Close viewer
+
+document.getElementById("close")
+    .addEventListener("click", () => viewer.close());
+
+// Close by clicking outside the viewer
+
+viewer.addEventListener("click", event => {
+
+    if (event.target === viewer) {
+
+        const rect = viewer.getBoundingClientRect();
+
+        if (
+            event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom
+        ) {
+            viewer.close();
+        }
+    }
+
+});
+
+// Keyboard navigation
+
+document.addEventListener("keydown", event => {
+
+    if (!viewer.open) return;
+
+    if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        previousPhoto();
+    }
+
+    if (event.key === "ArrowRight") {
+        event.preventDefault();
+        nextPhoto();
+    }
+
+});
+
+// Automatically update the photo count on each card
+
+document.querySelectorAll(".gallery-card").forEach(card => {
+
+    const button = card.querySelector(".photo-button");
+
+    const photos = galleries[button.dataset.gallery];
+
+    if (photos) {
+        card.querySelector("figcaption small").textContent =
+            `${photos.length} photos`;
+    }
+
+});
+
+</script>
+
+</main>
+
 <footer>
-  <div class="wrap">
-    <strong>IMPACT Research Lab</strong><br>
-    Department of Information Technology · NIT Jalandhar<br>
-    <a href="contact.html">Connect with the lab</a>
-  </div>
+    <div class="wrap">
+        <strong>IMPACT Research Lab</strong><br>
+        Department of Information Technology · NIT Jalandhar<br>
+        <a href="contact.html">Connect with the lab</a>
+    </div>
 </footer>
+
 </body>
 </html>
