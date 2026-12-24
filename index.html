@@ -39,12 +39,13 @@
 
     .home-aligned .research-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
       align-items: stretch;
     }
 
     .home-aligned .research-grid .card {
+      box-sizing: border-box;
       min-width: 0;
       height: 100%;
       padding: 22px;
@@ -54,7 +55,6 @@
     }
 
     .home-aligned .research-grid .card h3 {
-      min-height: 2.7em;
       margin: 0 0 12px;
       line-height: 1.35;
       text-align: left;
@@ -81,12 +81,6 @@
       line-height: 1.75;
     }
 
-    @media (max-width: 900px) {
-      .home-aligned .research-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
     @media (max-width: 600px) {
       .home-aligned section {
         padding: 24px 0;
@@ -107,10 +101,6 @@
 
       .home-aligned .research-grid .card {
         padding: 20px;
-      }
-
-      .home-aligned .research-grid .card h3 {
-        min-height: 0;
       }
     }
   </style>
@@ -154,28 +144,23 @@
       <h2>Research Focus</h2>
       <div class="grid research-grid">
         <article class="card">
-          <h3>Machine Learning and Deep Learning</h3>
-          <p>Supervised, unsupervised, semi-supervised, self-supervised, multi-label and zero-shot learning, randomized neural networks, broad learning systems, graph neural networks, Transformers, generative models, attention mechanisms, and Mamba state-space models.</p>
+          <h3>Machine Learning, Deep Learning and Optimization</h3>
+          <p>Novel learning algorithms and computational architectures for intelligent machine perception, multi-label learning, supervised and self-supervised learning, randomized neural networks, graph neural networks, Transformers, generative models, and Mamba state-space models. Research also includes multimodal learning, feature selection, mathematical optimization, explainable AI, and computationally efficient neural architectures.</p>
         </article>
+
         <article class="card">
-          <h3>Machine Perception, Optimization and Algorithms</h3>
-          <p>Intelligent machine perception, multimodal learning, mathematical and stochastic optimization, feature selection, kernel-based learning, explainable AI, computational efficiency, and innovative neural architecture design.</p>
+          <h3>Computer Vision and Hyperspectral Imaging</h3>
+          <p>Image classification, object detection, image segmentation, video anomaly detection, visual representation learning, and image enhancement. Research includes hyperspectral image classification, spectral&ndash;spatial feature learning, spectral band selection, dimensionality reduction, remote sensing, and efficient intelligent visual recognition systems.</p>
         </article>
+
         <article class="card">
-          <h3>Computer Vision</h3>
-          <p>Image classification, object detection, image segmentation, video anomaly detection, visual representation learning, image enhancement, generative adversarial networks, and intelligent visual recognition systems.</p>
+          <h3>Time-Series and Spatio-Temporal Intelligence</h3>
+          <p>Temporal and spatio-temporal learning, sequential data modeling, graph-based and attention-based forecasting, traffic flow forecasting, energy demand forecasting, probabilistic modeling, uncertainty quantification, and predictive analytics for complex dynamic systems.</p>
         </article>
-        <article class="card">
-          <h3>Hyperspectral Imaging</h3>
-          <p>Hyperspectral image classification, spectral-spatial feature extraction, spectral band selection, dimensionality reduction, remote sensing, hyperspectral data analysis, and efficient deep learning architectures for Earth observation.</p>
-        </article>
-        <article class="card">
-          <h3>Time-Series Intelligence</h3>
-          <p>Temporal and spatio-temporal learning, sequential data modeling, attention-based forecasting, traffic flow forecasting, energy demand forecasting, probabilistic modeling, uncertainty quantification, and predictive analytics.</p>
-        </article>
+
         <article class="card">
           <h3>Precision Agriculture</h3>
-          <p>AI-enabled smart agriculture, crop disease detection and classification, plant health monitoring, soil and vegetation analysis, agricultural remote sensing, edge intelligence, and intelligent decision-support systems for sustainable agriculture.</p>
+          <p>AI-enabled smart agriculture, crop disease detection and classification, plant phenotyping, plant health monitoring, soil and vegetation analysis, agricultural remote sensing, edge intelligence, and intelligent decision-support systems for sustainable agriculture.</p>
         </article>
       </div>
     </div>
